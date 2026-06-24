@@ -1,30 +1,32 @@
-const copyBtn = document.getElementById('copy-ca');
-const caText = document.getElementById('ca-text');
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const targetId = btn.getAttribute('data-copy');
+    const target = document.getElementById(targetId);
+    const text = target.textContent;
+
+    if (text.startsWith('[')) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      range.selectNode(target);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+    }
+
+    btn.classList.add('copied');
+    btn.querySelector('span').textContent = 'Copied!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.querySelector('span').textContent = 'Copy';
+    }, 2000);
+  });
+});
+
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
-
-copyBtn.addEventListener('click', async () => {
-  const address = caText.textContent;
-  try {
-    await navigator.clipboard.writeText(address);
-    copyBtn.classList.add('copied');
-    copyBtn.querySelector('span').textContent = 'Copied!';
-    setTimeout(() => {
-      copyBtn.classList.remove('copied');
-      copyBtn.querySelector('span').textContent = 'Copy';
-    }, 2000);
-  } catch {
-    const range = document.createRange();
-    range.selectNode(caText);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    document.execCommand('copy');
-    copyBtn.querySelector('span').textContent = 'Copied!';
-    setTimeout(() => {
-      copyBtn.querySelector('span').textContent = 'Copy';
-    }, 2000);
-  }
-});
 
 navToggle.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
