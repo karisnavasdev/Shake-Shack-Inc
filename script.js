@@ -4,8 +4,6 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
     const target = document.getElementById(targetId);
     const text = target.textContent;
 
-    if (text.startsWith('[')) return;
-
     try {
       await navigator.clipboard.writeText(text);
     } catch {

@@ -238,14 +238,6 @@ body {
   font-weight: 700;
 }
 
-/* ── Address Grid ── */
-.address-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 32px;
-}
 
 /* ── CA Box ── */
 .ca-box {
@@ -254,15 +246,8 @@ body {
   border: 2px solid var(--gray-200);
   border-radius: var(--radius);
   padding: 16px 24px;
+  margin-bottom: 32px;
   text-align: left;
-  flex: 1;
-  min-width: 280px;
-  max-width: 420px;
-}
-
-.wallet-box code {
-  font-size: 0.85rem;
-  color: var(--gray-600);
 }
 
 .ca-label {
@@ -820,15 +805,6 @@ body {
 
   .flywheel-arrow {
     transform: rotate(90deg);
-  }
-
-  .address-grid {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .ca-box {
-    max-width: 100%;
   }
 
   .ca-row {
